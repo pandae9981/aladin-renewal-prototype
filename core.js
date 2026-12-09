@@ -51,3 +51,52 @@
   // 이미지 미리 불러오기
   window.preload = function (list) { list.forEach((s) => { const i = new Image(); i.src = s; }); };
 })();
+
+// 영상 플레이어: 디자인 속 영상 자리에 실제 영상(trailer.mp4)을 얹음
+// mode 'feed' = 세로 꽉 채움·음소거 자동재생(북스냅), 'wide' = 가로 자리에 세로 영상 + 흐린 배경, 눌러서 재생
+(function () {
+  window.videoPlayer = function (parent, rect, mode) {
+    const [x, y, w, h] = rect;
+    const box = document.createElement('div');
+    box.className = 'vp vp-' + mode;
+    Object.assign(box.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    if (mode === 'wide') {
+      const blur = document.createElement('div'); blur.className = 'vp-blur'; box.appendChild(blur);
+    }
+    const v = document.createElement('video');
+    v.src = 'trailer.mp4'; v.poster = 'trailer_poster.jpg';
+    v.playsInline = true; v.loop = true; v.preload = 'metadata';
+    v.muted = mode === 'feed';
+    v.setAttribute('playsinline', '');
+    box.appendChild(v);
+    const bar = document.createElement('div'); bar.className = 'vp-bar';
+    const fill = document.createElement('i'); bar.appendChild(fill); box.appendChild(bar);
+    const big = document.createElement('button'); big.type = 'button'; big.className = 'vp-play'; big.setAttribute('aria-label', '재생');
+    box.appendChild(big);
+    const snd = document.createElement('button'); snd.type = 'button'; snd.className = 'vp-sound';
+    box.appendChild(snd);
+    const sync = () => {
+      box.classList.toggle('paused', v.paused);
+      snd.textContent = v.muted ? '🔇' : '🔊';
+      snd.setAttribute('aria-label', v.muted ? '소리 켜기' : '소리 끄기');
+    };
+    v.addEventListener('timeupdate', () => { if (v.duration) fill.style.width = (v.currentTime / v.duration * 100) + '%'; });
+    ['play', 'pause', 'volumechange'].forEach((e) => v.addEventListener(e, sync));
+    const toggle = (e) => { e.stopPropagation(); if (v.paused) v.play().catch(() => {}); else v.pause(); };
+    v.addEventListener('click', toggle);
+    big.addEventListener('click', toggle);
+    snd.addEventListener('click', (e) => { e.stopPropagation(); v.muted = !v.muted; if (v.paused) v.play().catch(() => {}); });
+    bar.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const r = bar.getBoundingClientRect();
+      if (v.duration) v.currentTime = (e.clientX - r.left) / r.width * v.duration;
+    });
+    parent.appendChild(box);
+    sync();
+    return {
+      el: box, video: v,
+      play() { v.play().catch(() => {}); },
+      pause() { v.pause(); }
+    };
+  };
+})();

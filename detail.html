@@ -10,12 +10,20 @@
 <div id="chrome">
   <a href="index.html">← 프로토타입 목록</a>
   <button type="button" id="restart">처음부터</button>
-  <span class="label" id="stepLabel">04 통합 상품 상세 · 스크롤</span>
+  <span class="label" id="stepLabel">00 메인</span>
 </div>
 <div id="viewport">
   <div id="stage">
+    <!-- 00 메인 (세로 스크롤) — MD 추천 도서의 『가호』를 눌러 상세로 -->
+    <div class="screen active" id="main">
+      <div class="vscroll" id="mainScroller">
+        <div class="page" id="mainPage">
+          <img src="d_main.webp" alt="알라딘 메인">
+        </div>
+      </div>
+    </div>
     <!-- 상세 페이지 (세로 스크롤) -->
-    <div class="screen active" id="detail">
+    <div class="screen" id="detail">
       <div id="scroller">
         <div class="page" id="page">
           <img id="pageImg" src="d_page.webp" alt="가호 — 통합 상품 상세">

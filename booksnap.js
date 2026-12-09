@@ -25,6 +25,7 @@
   let current = null;
   function go(key) {
     if (current) screens[current].classList.remove('active');
+    if (current === 'feed' && key !== 'feed') screens.feed.querySelectorAll('video').forEach((v) => v.pause());
     screens[key].classList.add('active');
     current = key;
     document.getElementById('stepLabel').textContent = labels[key];
@@ -36,6 +37,8 @@
   // 06 북스냅 피드
   const feed = screen('feed', 's06_booksnap.webp');
   hotspot(feed, [1504, 165, 176, 48], () => go('upload'), '북스냅 올리기');
+  const feedVideo = videoPlayer(feed, [742, 226, 436, 774], 'feed');
+  onEnter.feed = () => feedVideo.play();
 
   // 07-1 영상 올리기
   const upload = screen('upload', 's071_upload.webp');
