@@ -83,7 +83,7 @@ body.landing { overflow: auto; background: #fff; color: #191f28; }
 .landing h1 { font-size: 52px; line-height: 1.25; margin: 18px 0 14px; letter-spacing: -0.02em; color: #0e2a47; }
 .landing .lead { font-size: 19px; color: #4b5563; line-height: 1.7; }
 .slogan { margin-top: 10px; font-weight: 700; color: #33afe9; font-size: 20px; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 56px; }
 .card { display: block; text-decoration: none; color: inherit; border: 1px solid #e5e8ee; border-radius: 18px; overflow: hidden; background: #fff;
   box-shadow: 0 10px 40px rgba(14,42,71,.08); transition: transform .2s ease, box-shadow .2s ease; }
 .card:hover { transform: translateY(-4px); box-shadow: 0 18px 50px rgba(14,42,71,.14); }
@@ -125,3 +125,30 @@ footer.credit { margin-top: 56px; color: #9aa4b2; font-size: 14px; line-height: 
   background: #0e2a47; color: #fff; font-size: 20px; font-weight: 700; padding: 8px 16px; border-radius: 999px; white-space: nowrap;
   animation: pickBob 1.6s ease-in-out infinite; }
 @keyframes pickBob { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,-6px); } }
+
+/* 북스냅 세로 스크롤 */
+.short-side { position: absolute; left: 0; top: 0; width: 1920px; opacity: 0; transition: opacity .45s ease; pointer-events: none; user-select: none; }
+.short-side.on { opacity: 1; }
+.short-window { position: absolute; overflow: hidden; border-radius: 12px; z-index: 3; background: #111; }
+.short-strip { position: absolute; left: 0; top: 0; width: 100%; transition: transform .6s cubic-bezier(.22,.8,.24,1); }
+.short-item { position: absolute; left: 0; width: 436px; height: 774px; border-radius: 12px; overflow: hidden;
+  background-size: 1920px 1032px; background-position: -742px -226px; }
+.short-item .vp { border-radius: 12px; }
+.short-dots { position: absolute; left: 1196px; top: 240px; display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+.short-dots i { width: 6px; height: 6px; border-radius: 3px; background: #c9ced6; transition: all .3s; }
+.short-dots i.on { height: 22px; background: #33afe9; }
+
+/* 내 책 팔기 */
+.sell-cart { position: absolute; background: #fff; z-index: 1; }
+.sell-cart img { display: block; width: 456px; }
+.sell-toast { opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; z-index: 2; border-radius: 999px; }
+.sell-toast.show { opacity: 1; transform: none; }
+.sell-toast.show.fade { opacity: 0; }
+.sell-modal { position: absolute; inset: 0; z-index: 40; display: none; }
+.sell-modal.open { display: block; animation: smFade .25s ease; }
+.sell-modal .backdrop { position: absolute; inset: 0; background: rgba(25,31,40,.55); }
+.sell-modal .box { position: absolute; left: 600px; top: 107px; width: 720px; height: 867px; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.25); animation: smUp .3s cubic-bezier(.22,.8,.24,1); }
+.sell-modal .box img { display: block; width: 720px; height: 867px; }
+@keyframes smFade { from { opacity: 0; } }
+@keyframes smUp { from { transform: translateY(24px); opacity: 0; } }

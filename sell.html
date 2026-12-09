@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 책 팔기 프로토타입 · 알라딘 리뉴얼</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="chrome">
+  <a href="index.html">← 프로토타입 목록</a>
+  <button type="button" id="restart">처음부터</button>
+  <span class="label" id="stepLabel">01-1 내 책 팔기 · 책 검색</span>
+</div>
+<div id="viewport">
+  <div id="stage">
+    <div class="screen active" id="s1">
+      <div class="vscroll"><div class="page" id="p1"><img src="sell_01.webp" alt="내 책 팔기 — 책 검색"></div></div>
+    </div>
+    <div class="screen" id="s1a">
+      <div class="vscroll"><div class="page" id="p1a"><img src="sell_01a.webp" alt="내 책 팔기 — 연관 검색어"></div></div>
+    </div>
+    <div class="screen" id="s2">
+      <div class="vscroll" id="sc2"><div class="page" id="p2"><img src="sell_02.webp" alt="내 책 팔기 — 매입가 조회 결과"></div></div>
+    </div>
+    <div id="modal" class="sell-modal">
+      <div class="backdrop"></div>
+      <div class="box" id="modalBox"><img id="modalImg" src="sell_modal_top.webp" alt="판매 신청 — 회수지 주소 입력"></div>
+    </div>
+    <div id="toast"></div>
+  </div>
+</div>
+<script src="core.js"></script>
+<script src="sell.js"></script>
+</body>
+</html>

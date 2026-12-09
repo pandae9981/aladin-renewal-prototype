@@ -36,9 +36,71 @@
 
   // 06 북스냅 피드
   const feed = screen('feed', 's06_booksnap.webp');
+
+  // 북스냅 세로 스크롤 — 휠 · 위/아래 버튼 · 방향키 · 스와이프로 다음 숏폼
+  const SHORTS = ['s06_booksnap.webp', 's06_short2.webp', 's06_short3.webp'];
+  const PR = [742, 226, 436, 774], GAP = 28;
+  const sides = SHORTS.map((src, i) => {
+    const im = document.createElement('img');
+    im.className = 'short-side' + (i === 0 ? ' on' : '');
+    im.src = src; im.alt = '';
+    feed.appendChild(im);
+    return im;
+  });
+  const win = document.createElement('div');
+  win.className = 'short-window';
+  Object.assign(win.style, { left: PR[0] + 'px', top: PR[1] + 'px', width: PR[2] + 'px', height: PR[3] + 'px' });
+  const strip = document.createElement('div');
+  strip.className = 'short-strip';
+  win.appendChild(strip);
+  feed.appendChild(win);
+  let feedVideo;
+  SHORTS.forEach((src, i) => {
+    const item = document.createElement('div');
+    item.className = 'short-item';
+    item.style.top = i * (PR[3] + GAP) + 'px';
+    if (i === 0) feedVideo = videoPlayer(item, [0, 0, PR[2], PR[3]], 'feed');
+    else item.style.backgroundImage = `url(${src})`;
+    strip.appendChild(item);
+  });
+  const dots = document.createElement('div');
+  dots.className = 'short-dots';
+  SHORTS.forEach(() => dots.appendChild(document.createElement('i')));
+  feed.appendChild(dots);
+
+  let idx = 0, lock = false;
+  function show(n) {
+    n = Math.max(0, Math.min(SHORTS.length - 1, n));
+    if (n === idx) { toast(n === 0 ? '첫 번째 북스냅이에요' : '마지막 북스냅이에요'); return; }
+    idx = n; lock = true; setTimeout(() => (lock = false), 650);
+    strip.style.transform = `translateY(${-idx * (PR[3] + GAP)}px)`;
+    sides.forEach((im, i) => im.classList.toggle('on', i === idx));
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === idx));
+    if (idx === 0) feedVideo.play(); else feedVideo.pause();
+  }
+  [...dots.children][0].classList.add('on');
+  feed.addEventListener('wheel', (e) => {
+    if (current !== 'feed') return;
+    e.preventDefault();
+    if (lock || Math.abs(e.deltaY) < 8) return;
+    show(idx + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    if (current !== 'feed') return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+  });
+  let ty = null;
+  feed.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+  feed.addEventListener('touchend', (e) => {
+    if (ty === null) return;
+    const dy = ty - e.changedTouches[0].clientY; ty = null;
+    if (Math.abs(dy) > 40) show(idx + (dy > 0 ? 1 : -1));
+  });
+  hotspot(feed, [1816, 549, 56, 56], () => show(idx - 1), '이전 북스냅');
+  hotspot(feed, [1816, 621, 56, 56], () => show(idx + 1), '다음 북스냅');
   hotspot(feed, [1504, 165, 176, 48], () => go('upload'), '북스냅 올리기');
-  const feedVideo = videoPlayer(feed, [742, 226, 436, 774], 'feed');
-  onEnter.feed = () => feedVideo.play();
+  onEnter.feed = () => { if (idx === 0) feedVideo.play(); };
 
   // 07-1 영상 올리기
   const upload = screen('upload', 's071_upload.webp');
@@ -142,7 +204,7 @@
   hotspot(done, [1360, 1005, 320, 56], () => go('feed'), '북스냅 피드로 가기');
 
   document.getElementById('restart').addEventListener('click', () => { state = { scene: 2, pub: 'all', chk: true }; go('feed'); });
-  preload(['s071_upload.webp', 's071a_dialog.webp', 'ov_dialog_sel.webp', 's072a_search.webp', 's072b_results.webp', 's072_linked.webp', 's073_desc.webp', 's074_done.webp', 'ov_prev1.webp', 'ov_prev4.webp'].map((f) => A + f));
+  preload(['s06_short2.webp', 's06_short3.webp', 's071_upload.webp', 's071a_dialog.webp', 'ov_dialog_sel.webp', 's072a_search.webp', 's072b_results.webp', 's072_linked.webp', 's073_desc.webp', 's074_done.webp', 'ov_prev1.webp', 'ov_prev4.webp'].map((f) => A + f));
 
   const start = location.hash.slice(1);
   go(screens[start] ? start : 'feed');
