@@ -1,0 +1,101 @@
+/* 알라딘 리뉴얼 프로토타입 — 공통 스타일 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0f1115; overflow: hidden; }
+body { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #191f28; }
+
+/* 1920×1080 무대를 화면에 맞게 축소 (Figma 프로토타입의 Fit 모드) */
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  transform-origin: 0 0;
+  background: #fff; overflow: hidden;
+  box-shadow: 0 20px 80px rgba(0,0,0,.45);
+}
+
+/* 화면(스크린) 레이어 — 디졸브 전환 */
+.screen { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.screen.active { opacity: 1; pointer-events: auto; }
+.screen > img.bg { position: absolute; left: 0; top: 0; width: 1920px; display: block; user-select: none; -webkit-user-drag: none; }
+
+/* 상태 오버레이 (컴포넌트 변형) */
+.ov { position: absolute; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.ov.hidden { display: none; }
+
+/* 핫스팟 */
+.hs { position: absolute; cursor: pointer; border-radius: 8px; background: transparent; border: 0; }
+.hs:focus-visible { outline: 3px solid #33afe9; outline-offset: 2px; }
+.flash .hs { animation: hsflash .9s ease; }
+@keyframes hsflash { 0%,100% { background: transparent; } 30%,60% { background: rgba(51,175,233,.28); box-shadow: 0 0 0 2px rgba(51,175,233,.9) inset; } }
+
+/* 토스트 */
+#toast {
+  position: absolute; left: 50%; bottom: 140px; transform: translate(-50%, 20px);
+  background: rgba(14,42,71,.94); color: #fff; font-size: 22px; font-weight: 600;
+  padding: 16px 28px; border-radius: 999px; opacity: 0; transition: all .25s ease; pointer-events: none; z-index: 50;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 프로토타입 바깥 컨트롤 (무대 밖, 화면 좌상단) */
+#chrome {
+  position: fixed; left: 16px; bottom: 16px; z-index: 100; display: flex; gap: 8px; align-items: center;
+  opacity: .2; transition: opacity .2s ease;
+}
+#chrome:hover, #chrome:focus-within { opacity: 1; }
+#chrome a, #chrome button {
+  font: 600 13px/1 "Noto Sans KR", sans-serif; color: #e6ebf2; background: rgba(14,42,71,.85);
+  border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 9px 14px; cursor: pointer; text-decoration: none;
+  backdrop-filter: blur(6px);
+}
+#chrome a:hover, #chrome button:hover { background: rgba(255,255,255,.2); }
+#chrome .label { color: #fff; background: rgba(14,42,71,.85); padding: 9px 12px; border-radius: 999px; font: 500 12px/1 "Noto Sans KR", sans-serif; margin-left: 4px; }
+
+/* 검색 입력 (책 연결 단계) */
+.live-input {
+  position: absolute; border: 0; outline: 0; background: #fff;
+  font: 400 19px/1 "Noto Sans KR", sans-serif; color: #191f28; padding: 0;
+}
+.live-input::placeholder { color: #8b95a1; }
+
+/* 상세 스크롤 */
+#scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+#scroller .page { position: relative; width: 1920px; }
+#scroller .page img { display: block; width: 1920px; user-select: none; -webkit-user-drag: none; }
+.sticky { position: absolute; left: 0; width: 1920px; transition: transform .28s ease, opacity .28s ease; z-index: 10; }
+.sticky img { display: block; width: 1920px; }
+#stickyHeader { top: 0; transform: translateY(-110%); box-shadow: 0 6px 24px rgba(16,24,40,.10); }
+#stickyBar { bottom: 0; transform: translateY(110%); box-shadow: 0 -6px 24px rgba(16,24,40,.10); }
+#fade { position: absolute; left: 0; width: 1920px; bottom: 124px; height: 72px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.95)); opacity: 0; transition: opacity .28s ease; z-index: 9; }
+.stuck #stickyHeader, .stuck #stickyBar { transform: translateY(0); }
+.stuck #fade { opacity: 1; }
+
+/* 랜딩 */
+body.landing { overflow: auto; background: #fff; color: #191f28; }
+.landing-wrap { max-width: 1120px; margin: 0 auto; padding: 72px 32px 96px; position: relative; }
+.landing-bg { position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(600px 420px at 85% -5%, rgba(199,228,251,.9), transparent 70%),
+    radial-gradient(520px 380px at 62% -10%, rgba(225,214,250,.7), transparent 70%),
+    radial-gradient(420px 300px at 45% -12%, rgba(250,208,227,.55), transparent 70%); }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: #6b7684; font-weight: 700; font-size: 15px; }
+.eyebrow::before { content: ""; width: 32px; height: 3px; background: #33afe9; display: block; }
+.landing h1 { font-size: 52px; line-height: 1.25; margin: 18px 0 14px; letter-spacing: -0.02em; color: #0e2a47; }
+.landing .lead { font-size: 19px; color: #4b5563; line-height: 1.7; }
+.slogan { margin-top: 10px; font-weight: 700; color: #33afe9; font-size: 20px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+.card { display: block; text-decoration: none; color: inherit; border: 1px solid #e5e8ee; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 10px 40px rgba(14,42,71,.08); transition: transform .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 50px rgba(14,42,71,.14); }
+.card .thumb { aspect-ratio: 16/9; background: #f4f6f9 center/cover no-repeat; border-bottom: 1px solid #e5e8ee; }
+.card .body { padding: 24px 26px 28px; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; color: #fff; }
+.tag.snap { background: #33afe9; } .tag.smart { background: #0e2a47; } .tag.cycle { background: #ffc400; color: #0e2a47; }
+.card h2 { font-size: 26px; margin: 14px 0 8px; color: #191f28; }
+.card p { color: #4b5563; font-size: 16px; line-height: 1.7; }
+.card ol { margin: 14px 0 0 18px; color: #333d4b; font-size: 15px; line-height: 1.9; }
+.card .go { margin-top: 18px; font-weight: 700; color: #0e2a47; }
+.tips { margin-top: 48px; padding: 22px 26px; background: #f4f6f9; border-radius: 14px; color: #4b5563; font-size: 15px; line-height: 1.8; }
+.tips b { color: #191f28; }
+footer.credit { margin-top: 56px; color: #9aa4b2; font-size: 14px; line-height: 1.8; }
+@media (max-width: 860px) { .cards { grid-template-columns: 1fr; } .landing h1 { font-size: 38px; } }

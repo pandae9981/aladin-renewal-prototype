@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상세 스크롤 프로토타입 · 알라딘 리뉴얼</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="chrome">
+  <a href="index.html">← 프로토타입 목록</a>
+  <button type="button" id="restart">처음부터</button>
+  <span class="label" id="stepLabel">04 통합 상품 상세 · 스크롤</span>
+</div>
+<div id="viewport">
+  <div id="stage">
+    <!-- 상세 페이지 (세로 스크롤) -->
+    <div class="screen active" id="detail">
+      <div id="scroller">
+        <div class="page" id="page">
+          <img id="pageImg" src="d_page.webp" alt="가호 — 통합 상품 상세">
+        </div>
+      </div>
+      <div id="fade"></div>
+      <div class="sticky" id="stickyHeader"><img src="d_sticky_header.png" alt="고정 헤더"></div>
+      <div class="sticky" id="stickyBar"><img src="d_sticky_bar.png" alt="하단 고정 구매 바"></div>
+    </div>
+    <!-- 08 장바구니 -->
+    <div class="screen" id="cart">
+      <img class="bg" src="d_cart.webp" alt="장바구니">
+    </div>
+    <div id="toast"></div>
+  </div>
+</div>
+<script src="core.js"></script>
+<script src="detail.js"></script>
+</body>
+</html>
